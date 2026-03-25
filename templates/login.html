@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Login – Shukla Decorator{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <div class="auth-split">
+    <div class="auth-left">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=1000&fit=crop&q=85"
+           alt="Luxury ceiling design" class="auth-bg-img"/>
+      <div class="auth-left-overlay">
+        <div class="auth-brand">✦ Shukla Decorator</div>
+        <h2>Mumbai's Premium<br>Ceiling Design Studio</h2>
+        <ul>
+          <li>✓ 600+ satisfied clients pan-India</li>
+          <li>✓ 25+ years experience</li>
+          <li>✓ Free site visit</li>
+          <li>✓ 1-year warranty</li>
+        </ul>
+        <div class="auth-contact-box">
+          <a href="tel:9820976446">📞 9820976446</a>
+          <a href="https://wa.me/919820976446" target="_blank">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-box">
+        <a href="{{ url_for('index') }}" class="auth-back">← Back to Website</a>
+        <h3>Sign In</h3>
+        <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+        <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+          <div class="afg">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="afg">
+            <label>Password</label>
+            <div class="pw-row">
+              <input type="password" name="password" id="pw" placeholder="••••••••" required>
+              <button type="button" onclick="togglePw('pw',this)" class="pw-eye">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-block">Sign In to Dashboard</button>
+        </form>
+        <div class="demo-hint">
+          <strong>Admin Demo:</strong><br>
+          <code>admin@shukladecorator.com</code><br>
+          <code>Admin@1234</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}</script>
+{% endblock %}

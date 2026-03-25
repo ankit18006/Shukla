@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Register – Shukla Decorator{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <div class="auth-split">
+    <div class="auth-left">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=1000&fit=crop&q=85"
+           alt="Modern interior design" class="auth-bg-img"/>
+      <div class="auth-left-overlay">
+        <div class="auth-brand">✦ Shukla Decorator</div>
+        <h2>Create an Account &amp;<br>Track Your Projects</h2>
+        <ul>
+          <li>✓ Book appointments online</li>
+          <li>✓ Track project status</li>
+          <li>✓ View cost estimates</li>
+          <li>✓ Download quotations</li>
+        </ul>
+        <div class="auth-contact-box">
+          <a href="tel:9820976446">📞 9820976446</a>
+          <a href="https://wa.me/919820976446" target="_blank">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-box">
+        <a href="{{ url_for('index') }}" class="auth-back">← Back to Website</a>
+        <h3>Create Account</h3>
+        <p>Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+        <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+          <div class="af-grid">
+            <div class="afg">
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="Ramesh Sharma" required>
+            </div>
+            <div class="afg">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="9876543210" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+          </div>
+          <div class="afg">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="afg">
+            <label>City / Area</label>
+            <input type="text" name="city" placeholder="e.g. Thane, Navi Mumbai">
+          </div>
+          <div class="af-grid">
+            <div class="afg">
+              <label>Password *</label>
+              <div class="pw-row">
+                <input type="password" name="password" id="pw1" placeholder="Min 6 chars" required minlength="6">
+                <button type="button" onclick="togglePw('pw1',this)" class="pw-eye">👁</button>
+              </div>
+            </div>
+            <div class="afg">
+              <label>Confirm Password *</label>
+              <div class="pw-row">
+                <input type="password" name="confirm_password" id="pw2" placeholder="Repeat password" required>
+                <button type="button" onclick="togglePw('pw2',this)" class="pw-eye">👁</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}</script>
+{% endblock %}

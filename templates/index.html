@@ -1,0 +1,1014 @@
+{% extends "base.html" %}
+{% block title %}Shukla Decorator – POP & False Ceiling Design All Over India | Call 9820976446{% endblock %}
+
+{% block body %}
+
+<!-- ═══ HERO ═══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=85&fit=crop"
+         alt="Modern luxury false ceiling design living room" class="hero-bg-img" loading="eager"/>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">⭐ Pan-India Trusted Ceiling Design Studio Since 1999</span>
+    <h1>Modern POP & False Ceiling<br><em>Designs for Your Dream Home</em></h1>
+    <p>Professional interior design, gypsum false ceilings, LED ceiling lighting & luxury POP work. Trusted by <strong>600+ families</strong> across India — Mumbai, Delhi, Pune, Bangalore, Hyderabad & more.</p>
+    <div class="hero-btns">
+      <a href="tel:9820976446" class="btn-primary btn-lg">
+        📞 Call Now – 9820976446
+      </a>
+      <a href="https://wa.me/919820976446?text=Hi%20I%20want%20a%20free%20design%20consultation%20for%20my%20home"
+         target="_blank" class="btn-wa btn-lg">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Consultation
+      </a>
+      <a href="#calculator" class="btn-outline btn-lg">Get Free Cost Estimate →</a>
+    </div>
+    <div class="hero-trust">
+      <span>✓ Free Site Visit</span>
+      <span>✓ 1-Year Guarantee</span>
+      <span>✓ 600+ Clients</span>
+      <span>✓ Pan-India Service</span>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══════════════════════════════════════════ -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat anim"><h3 class="count" data-n="600">0</h3><span>+</span><p>Happy Clients</p></div>
+    <div class="stat-div"></div>
+    <div class="stat anim"><h3 class="count" data-n="1500">0</h3><span>+</span><p>Projects Completed</p></div>
+    <div class="stat-div"></div>
+    <div class="stat anim"><h3 class="count" data-n="25">0</h3><span>+ Yrs</span><p>Experience</p></div>
+    <div class="stat-div"></div>
+    <div class="stat anim"><h3 class="count" data-n="50">0</h3><span>+</span><p>Cities Served</p></div>
+    <div class="stat-div"></div>
+    <div class="stat anim"><h3 class="count" data-n="100">0</h3><span>%</span><p>Client Satisfaction</p></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══════════════════════════════════════════ -->
+<section class="section bg-white" id="services">
+  <div class="container">
+    <div class="sec-label anim">What We Do</div>
+    <h2 class="sec-h2 anim">Our Premium Services</h2>
+    <p class="sec-sub anim">From concept to completion — professional execution guaranteed</p>
+    <div class="services-grid">
+      {% set svcs = [
+        ('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500&h=320&fit=crop&q=80',
+         '🔲','POP Ceiling Design','Custom plaster-of-paris designs — cornices, medallions and intricate patterns. Classic POP work done by expert craftsmen with 25+ years experience.','₹35 – ₹45 per sq.ft'),
+        ('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=500&h=320&fit=crop&q=80',
+         '📐','Gypsum False Ceiling','Precision-fitted gypsum board false ceilings — clean, modern finish. Standard gypsum to premium multi-level designs with recessed lighting.','₹80 – ₹90 per sq.ft'),
+        ('https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=500&h=320&fit=crop&q=80',
+         '💡','Hilux / LED Ceiling','Premium Hilux false ceilings with integrated LED strip cove lighting. Transforms any room into a luxury space with dramatic ambient effect.','₹120 – ₹130 per sq.ft'),
+        ('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&h=320&fit=crop&q=80',
+         '🏠','Full Interior Design','Complete home interior — false ceiling, wall pop, wall paneling, lighting design, painting and finishing. All under one roof.','Custom Quote'),
+        ('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=320&fit=crop&q=80',
+         '🪵','Gypsum Wall Paneling','Designer gypsum wall panels and cladding that add texture and depth to your walls. Perfect with matching ceiling for full room transformation.','₹70 – ₹85 per sq.ft'),
+        ('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=320&fit=crop&q=80',
+         '🍳','Modular Kitchen','Custom modular kitchen design with premium hardware, laminate finishes and space-efficient layouts — designed and installed pan-India.','From ₹75,000'),
+      ] %}
+      {% for img,ico,name,desc,price in svcs %}
+      <div class="svc-card anim">
+        <div class="svc-img-wrap">
+          <img src="{{ img }}" alt="{{ name }}" loading="lazy"/>
+          <div class="svc-ico">{{ ico }}</div>
+        </div>
+        <div class="svc-body">
+          <h3>{{ name }}</h3>
+          <p>{{ desc }}</p>
+          <div class="svc-footer">
+            <span class="price-chip">{{ price }}</span>
+            <a href="#contact-form" class="svc-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══════════════════════════════════════ -->
+<section class="section bg-dark">
+  <div class="container">
+    <div class="sec-label anim">Simple Process</div>
+    <h2 class="sec-h2 light anim">How It Works</h2>
+    <div class="hiw-grid">
+      {% for n,ico,title,desc in [
+        ('01','📞','Free Consultation','Call or WhatsApp us from anywhere in India. Our expert team will arrange a FREE site visit or video consultation.'),
+        ('02','✏️','Design Presentation','We present 2–3 design options with full 3D concept and a transparent cost estimate.'),
+        ('03','🔨','Expert Execution','Skilled team completes the work with quality materials within the committed timeline.'),
+        ('04','🏠','Happy Home!','We handover a spotlessly clean transformed space with 1-year workmanship warranty.'),
+      ] %}
+      <div class="hiw-card anim">
+        <div class="hiw-num">{{ n }}</div>
+        <div class="hiw-ico">{{ ico }}</div>
+        <h4>{{ title }}</h4>
+        <p>{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══════════════════════════════════════════ -->
+<section class="section bg-light" id="gallery">
+  <div class="container">
+    <div class="sec-label anim">Real Projects</div>
+    <h2 class="sec-h2 anim">Project Gallery</h2>
+    <p class="sec-sub anim">Real photos from real projects — see the quality we deliver</p>
+
+    <div class="gal-filters anim">
+      <button class="gfbtn active" data-cat="all">All Projects</button>
+      <button class="gfbtn" data-cat="Living Room">Living Room</button>
+      <button class="gfbtn" data-cat="Bedroom">Bedroom</button>
+      <button class="gfbtn" data-cat="Office">Office</button>
+      <button class="gfbtn" data-cat="Dining Room">Dining Room</button>
+    </div>
+
+    <div class="gal-grid" id="galGrid">
+      {% for item in gallery %}
+      <div class="gal-card anim" data-cat="{{ item.category }}">
+        <div class="gal-img-wrap">
+          <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy"/>
+          <div class="gal-overlay">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.description }}</p>
+            <a href="#contact-form" class="btn-get-design">Get This Design</a>
+          </div>
+        </div>
+        <div class="gal-info">
+          <p>{{ item.title }}</p>
+          <span>{{ item.category }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BEFORE / AFTER ════════════════════════════════════ -->
+<section class="section bg-white" id="before-after">
+  <div class="container">
+    <div class="sec-label anim">Transformation</div>
+    <h2 class="sec-h2 anim">Before &amp; After</h2>
+    <p class="sec-sub anim">Drag the slider to witness the dramatic transformation</p>
+
+    <div class="ba-wrap anim" id="baWrap">
+      <!-- AFTER image (bottom layer, full width) -->
+      <div class="ba-after-layer">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&h=500&fit=crop&q=85"
+             alt="After – luxury LED false ceiling installed"/>
+        <div class="ba-tag ba-tag-after">✨ After</div>
+      </div>
+      <!-- BEFORE image (top layer, clipped by slider) -->
+      <div class="ba-before-layer" id="baBeforeLayer">
+        <img src="https://images.unsplash.com/photo-1503174971373-b1f69850bded?w=900&h=500&fit=crop&q=85"
+             alt="Before – plain ceiling without design"/>
+        <div class="ba-tag ba-tag-before">Before</div>
+      </div>
+      <!-- Divider -->
+      <div class="ba-divider" id="baDivider">
+        <div class="ba-handle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5l-7 7 7 7M16 5l7 7-7 7" stroke="white" stroke-width="2" fill="none"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="ba-note">📞 Call <a href="tel:9820976446">9820976446</a> for a free consultation to see what we can do for your space</p>
+  </div>
+</section>
+
+<!-- ═══ COST CALCULATOR ═══════════════════════════════════ -->
+<section class="section bg-dark" id="calculator">
+  <div class="container">
+    <div class="sec-label anim">Instant Estimate</div>
+    <h2 class="sec-h2 light anim">Cost Calculator</h2>
+    <p class="sec-sub light anim">Get an accurate price estimate for your project in seconds</p>
+
+    <div class="calc-layout">
+      <!-- Step 1: Room Type -->
+      <div class="calc-panel anim">
+        <div class="calc-step-title"><span class="step-badge">1</span> Select Room Type</div>
+        <div class="room-btns">
+          {% for val,lbl,ico in [
+            ('bedroom','Bedroom','🛏️'),('hall','Living Room / Hall','🛋️'),
+            ('kitchen','Kitchen','🍳'),('dining','Dining Room','🍽️'),
+            ('office','Office / Shop','💼'),('full_home','Full Home','🏠'),
+          ] %}
+          <button class="room-btn {% if val=='hall' %}active{% endif %}"
+                  data-room="{{ val }}" onclick="setRoom(this)">
+            <span>{{ ico }}</span><p>{{ lbl }}</p>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Step 2: Size -->
+      <div class="calc-panel anim">
+        <div class="calc-step-title"><span class="step-badge">2</span> Enter Room Size</div>
+        <div class="size-row">
+          <input type="number" id="sizeInput" placeholder="Enter size" value="200" min="50" max="5000"
+                 oninput="calcCost()" class="size-field"/>
+          <span class="size-unit">sq.ft</span>
+        </div>
+        <div class="size-chips">
+          <button onclick="setSize(100)" class="chip">Small – 100</button>
+          <button onclick="setSize(180)" class="chip">Medium – 180</button>
+          <button onclick="setSize(280)" class="chip active-chip">Large – 280</button>
+          <button onclick="setSize(400)" class="chip">Hall – 400</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Design Type -->
+      <div class="calc-panel anim">
+        <div class="calc-step-title"><span class="step-badge">3</span> Choose Design Type</div>
+        <div class="design-btns">
+          {% for val,ico,name,rate in [
+            ('wall_pop','🔳','Wall Pop Work','₹35–45/sq.ft'),
+            ('gypsum_standard','🔲','Gypsum False Ceiling','₹80–90/sq.ft'),
+            ('premium_false','✨','Premium Gypsum Ceiling','₹85–125/sq.ft'),
+            ('hilux_ceiling','💎','Hilux False Ceiling','₹120–130/sq.ft'),
+            ('wall_paneling','🪵','Gypsum Wall Paneling','₹70–85/sq.ft'),
+            ('luxury_led','💡','LED + Gypsum Combo','₹150–250/sq.ft'),
+          ] %}
+          <button class="design-btn {% if val=='gypsum_standard' %}active{% endif %}"
+                  data-design="{{ val }}" onclick="setDesign(this)">
+            <span>{{ ico }}</span>
+            <div>
+              <strong>{{ name }}</strong>
+              <small>{{ rate }}</small>
+            </div>
+            {% if val=='gypsum_standard' %}<div class="popular-tag">Most Popular</div>{% endif %}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="calc-result-panel anim" id="calcResult">
+        <div class="result-header">💰 Estimated Cost</div>
+        <div class="result-amount" id="resultAmt">₹16,000 – ₹24,000</div>
+        <div class="result-breakdown" id="resultBreak">
+          <div class="rb"><span>Area</span><strong>200 sq.ft</strong></div>
+          <div class="rb"><span>Rate</span><strong>₹80–₹120/sq.ft</strong></div>
+        </div>
+        <div class="result-notes">
+          <p>✓ Includes material + labour cost</p>
+          <p>✓ Estimate based on standard rates</p>
+          <p>✓ Final quote after site visit</p>
+          <p>✓ GST applicable as per norms</p>
+        </div>
+        <a href="#contact-form" class="btn-primary btn-block mt-2">Book FREE Site Visit</a>
+        <a href="https://wa.me/919820976446?text=I%20need%20a%20ceiling%20quote%20for%20my%20room"
+           target="_blank" class="btn-wa btn-block mt-1">
+          💬 WhatsApp for Quote
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESIGN PREVIEW TOOL ═══════════════════════════════ -->
+<section class="section bg-light" id="preview">
+  <div class="container">
+    <div class="sec-label anim">Try It Yourself</div>
+    <h2 class="sec-h2 anim">Design Preview Tool</h2>
+    <p class="sec-sub anim">Upload your room photo and instantly visualise different ceiling styles on it</p>
+
+    <div class="preview-layout anim">
+      <div class="preview-left">
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('roomFileInput').click()">
+          <div id="uploadPrompt">
+            <div class="upload-icon">📷</div>
+            <h4>Upload Your Room Photo</h4>
+            <p>Click here or drag & drop</p>
+            <small>JPG / PNG / WEBP · Max 5MB</small>
+          </div>
+        </div>
+        <input type="file" id="roomFileInput" accept="image/*" style="display:none" onchange="loadRoomPhoto(this)"/>
+        <!-- Canvas for overlay rendering -->
+        <canvas id="previewCanvas" style="display:none; width:100%; border-radius:12px; margin-top:12px;"></canvas>
+        <div id="previewSaved" style="display:none; margin-top:12px; text-align:center;">
+          <a id="downloadLink" class="btn-primary btn-sm" download="shukla-ceiling-preview.png">⬇ Download Preview</a>
+          <p style="font-size:.8rem;color:#888;margin-top:6px">Share this with our team on WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="preview-right">
+        <h4 style="font-weight:700;margin-bottom:16px;color:#1c1a14;">Choose a Ceiling Style to Preview</h4>
+        <div class="style-list" id="styleList">
+          {% for val,name,ico,color,desc in [
+            ('modern_pop','Modern POP Design','🔲','rgba(201,162,39,0.35)','Layered POP with geometric border in gold tones'),
+            ('led_cove','LED Cove Lighting','💙','rgba(30,100,255,0.30)','Multi-level false ceiling with blue LED strip'),
+            ('warm_led','Warm LED Ambience','🟡','rgba(255,160,20,0.28)','Cozy warm golden LED cove light effect'),
+            ('luxury_purple','Luxury Purple Haze','💜','rgba(120,40,220,0.30)','Premium ambient purple-toned ceiling design'),
+            ('dark_wood','Dark Wood Panels','🟤','rgba(90,50,20,0.40)','Warm teak-tone wooden plank ceiling overlay'),
+            ('clean_white','Minimalist White','⬜','rgba(240,240,240,0.35)','Clean white false ceiling with subtle shadow'),
+          ] %}
+          <div class="style-item" data-color="{{ color }}" data-style="{{ val }}" onclick="applyStyle(this)">
+            <span>{{ ico }}</span>
+            <div>
+              <strong>{{ name }}</strong>
+              <p>{{ desc }}</p>
+            </div>
+            <div class="style-swatch" style="background:{{ color }}"></div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="preview-tip">
+          <strong>💡 How to use:</strong>
+          <ol>
+            <li>Upload a photo of your room (looking up at the ceiling)</li>
+            <li>Click any ceiling style above to preview it</li>
+            <li>Download the preview and share on WhatsApp</li>
+          </ol>
+          <a href="https://wa.me/919820976446?text=I%20want%20this%20ceiling%20design%20installed%20in%20my%20home"
+             target="_blank" class="btn-wa btn-sm mt-2">💬 Get This Design Installed</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSPIRATION GRID ═══════════════════════════════════ -->
+<section class="section bg-white" id="inspiration">
+  <div class="container">
+    <div class="sec-label anim">100+ Ideas</div>
+    <h2 class="sec-h2 anim">Design Inspiration</h2>
+    <p class="sec-sub anim">Browse design categories to discover your perfect ceiling style</p>
+    <div class="inspo-grid">
+      {% for img,title,count in [
+        ('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&h=420&fit=crop&q=80','Living Room Ceiling Designs','48 Designs'),
+        ('https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=700&h=420&fit=crop&q=80','Bedroom POP & Gypsum Designs','32 Designs'),
+        ('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&h=420&fit=crop&q=80','Luxury Multi-Level Ceilings','28 Designs'),
+        ('https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=700&h=420&fit=crop&q=80','LED Cove & Strip Lighting','35 Designs'),
+        ('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=700&h=420&fit=crop&q=80','Wooden Plank False Ceilings','22 Designs'),
+        ('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=700&h=420&fit=crop&q=80','Classic POP Cornices & Moulding','40 Designs'),
+        ('https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&h=420&fit=crop&q=80','Office & Commercial Ceilings','19 Designs'),
+        ('https://images.unsplash.com/photo-1615873968403-89e068629265?w=700&h=420&fit=crop&q=80','Hilux Ceiling Designs','24 Designs'),
+      ] %}
+      <div class="inspo-card anim">
+        <img src="{{ img }}" alt="{{ title }}" loading="lazy"/>
+        <div class="inspo-overlay">
+          <h4>{{ title }}</h4>
+          <span>{{ count }}</span>
+          <a href="#contact-form">Get This Style →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ════════════════════════════════════════════ -->
+<section class="section bg-light" id="reviews">
+  <div class="container">
+    <div class="sec-label anim">Client Stories</div>
+    <h2 class="sec-h2 anim">Customer Reviews</h2>
+    <p class="sec-sub anim">What our 500+ happy clients say about us</p>
+
+    <!-- Overall Rating -->
+    <div class="rating-summary anim">
+      <div class="rs-score">4.9</div>
+      <div class="rs-detail">
+        <div class="rs-stars">⭐⭐⭐⭐⭐</div>
+        <p>Based on {{ reviews|length }} verified reviews</p>
+        <div class="rs-bars">
+          {% for s,w in [('5 Stars','92%'),('4 Stars','6%'),('3 Stars','2%')] %}
+          <div class="rs-bar-row">
+            <span>{{ s }}</span>
+            <div class="rs-bar"><div style="width:{{ w }};background:#f59e0b"></div></div>
+            <span>{{ w }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {% for r in reviews %}
+      <div class="review-card anim">
+        <div class="rv-top">
+          <div class="rv-avatar">{{ r.name[0].upper() }}</div>
+          <div class="rv-meta">
+            <strong>{{ r.name }}</strong>
+            <span>{{ r.city or 'India' }}{% if r.project %} · {{ r.project }}{% endif %}</span>
+          </div>
+          <div class="rv-stars">{{ '⭐' * r.rating }}</div>
+        </div>
+        <p class="rv-text">"{{ r.message }}"</p>
+        <p class="rv-date">Verified Client</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Submit Review -->
+    <div class="review-form-wrap anim">
+      <h3>Share Your Experience</h3>
+      <form method="POST" action="{{ url_for('submit_review') }}" class="review-form">
+        <div class="rf-row">
+          <input type="text" name="name" placeholder="Your Full Name *" required>
+          <input type="text" name="city" placeholder="Your City (e.g. Mumbai, Delhi, Pune)">
+          <input type="text" name="project" placeholder="Project (e.g. Bedroom Ceiling)">
+          <select name="rating">
+            <option value="5">⭐⭐⭐⭐⭐ Excellent (5)</option>
+            <option value="4">⭐⭐⭐⭐ Good (4)</option>
+            <option value="3">⭐⭐⭐ Average (3)</option>
+          </select>
+        </div>
+        <div class="rf-row rf-msg">
+          <textarea name="message" rows="3"
+                    placeholder="Tell others about your experience with Shukla Decorator *" required></textarea>
+          <button type="submit" class="btn-primary">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEAD GEN FORM ══════════════════════════════════════ -->
+<section class="section bg-dark" id="contact-form">
+  <div class="container">
+    <div class="lead-layout">
+      <div class="lead-info anim">
+        <div class="sec-label">Free Consultation</div>
+        <h2 class="light">Get Your<br><em>Free Design Quote</em></h2>
+        <p style="color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:28px">
+          Fill the form — our expert will call you within <strong style="color:#c9a227">2 hours</strong>. We serve <strong style="color:#c9a227">all cities across India!</strong>
+        </p>
+        <div class="lead-checklist">
+          <div>✓ Free site visit & measurement</div>
+          <div>✓ 3D design concept</div>
+          <div>✓ Transparent pricing</div>
+          <div>✓ No obligation to proceed</div>
+          <div>✓ 1-year workmanship warranty</div>
+        </div>
+        <div class="lead-ctas">
+          <a href="tel:9820976446" class="btn-primary">📞 9820976446</a>
+          <a href="https://wa.me/919820976446" target="_blank" class="btn-wa">💬 WhatsApp</a>
+        </div>
+        <div class="lead-img-wrap">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=500&h=300&fit=crop&q=80"
+               alt="Modern ceiling design" loading="lazy" style="border-radius:12px;width:100%;margin-top:24px"/>
+        </div>
+      </div>
+
+      <div class="lead-form-wrap anim">
+        <div class="lfw-header">
+          <h3>📋 Request Free Consultation</h3>
+          <p>Fill in your details — we'll call you back!</p>
+        </div>
+        <form method="POST" action="{{ url_for('submit_enquiry') }}"
+              enctype="multipart/form-data" class="lead-form" id="leadForm">
+          <input type="hidden" name="source" value="homepage_form">
+          <div class="lf-row">
+            <div class="lf-group">
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="e.g. Ramesh Sharma" required>
+            </div>
+            <div class="lf-group">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="10-digit mobile" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="your@email.com">
+            </div>
+            <div class="lf-group">
+              <label>City / Area</label>
+              <input type="text" name="city" placeholder="Your city (Mumbai, Delhi, Pune, Bangalore, Hyderabad...)">
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-group">
+              <label>Room Type</label>
+              <select name="room_type">
+                <option value="">-- Select Room --</option>
+                <option>Bedroom</option>
+                <option>Living Room / Hall</option>
+                <option>Kitchen</option>
+                <option>Dining Room</option>
+                <option>Office / Commercial</option>
+                <option>Full 1BHK</option>
+                <option>Full 2BHK</option>
+                <option>Full 3BHK</option>
+              <option>Full Building / Society</option>
+              <option>Commercial / Office Space</option>
+              </select>
+            </div>
+            <div class="lf-group">
+              <label>Approximate Room Size</label>
+              <input type="text" name="room_size" placeholder="e.g. 200 sq.ft or 14×15 ft">
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-group">
+              <label>Design Preference</label>
+              <select name="design_type">
+                <option value="">-- Choose Design --</option>
+                <option>Basic POP Ceiling</option>
+                <option>Gypsum False Ceiling</option>
+                <option>Premium Multi-Level Ceiling</option>
+                <option>Luxury LED Cove Ceiling</option>
+                <option>Wooden Plank Ceiling</option>
+                <option>Complete Interior Design</option>
+                <option>Not sure – need consultation</option>
+              </select>
+            </div>
+            <div class="lf-group">
+              <label>Budget Range</label>
+              <select name="budget_range">
+                <option value="">-- Select Budget --</option>
+                <option>Under ₹20,000</option>
+                <option>₹20,000 – ₹50,000</option>
+                <option>₹50,000 – ₹1,00,000</option>
+                <option>₹1,00,000 – ₹3,00,000</option>
+                <option>Above ₹3,00,000</option>
+              </select>
+            </div>
+          </div>
+          <div class="lf-group">
+            <label>Project Description</label>
+            <textarea name="message" rows="3"
+                      placeholder="Tell us about your project — current condition, specific requirements, preferred timeline..."></textarea>
+          </div>
+          <div class="lf-group">
+            <label>Upload Room Photo <small>(optional – helps us give better suggestions)</small></label>
+            <div class="file-zone" onclick="document.getElementById('photoUpload').click()" id="fileZone">
+              📎 Click to attach a photo of your room
+            </div>
+            <input type="file" id="photoUpload" name="room_photo" accept="image/*" style="display:none"
+                   onchange="document.getElementById('fileZone').innerHTML='✅ ' + this.files[0].name">
+          </div>
+          <button type="submit" class="btn-submit-lead">
+            🚀 Submit Enquiry – Get FREE Consultation
+          </button>
+          <p class="privacy-note">🔒 100% secure. We never share your information. No spam calls.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ AREAS WE SERVE ══════════════════════════════════ -->
+<section class="section bg-dark" id="areas">
+  <div class="container">
+    <div class="sec-label anim">Pan-India Service</div>
+    <h2 class="sec-h2 light anim">We Serve All Over India</h2>
+    <p class="sec-sub light anim">From metros to tier-2 cities — our expert team travels across India to deliver premium ceiling and interior design work at your doorstep.</p>
+
+    <div class="areas-wrap">
+      <!-- Maharashtra -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🏙️</span>
+          <h4>Maharashtra</h4>
+        </div>
+        <div class="az-cities">
+          <span>Mumbai</span><span>Thane</span><span>Navi Mumbai</span>
+          <span>Pune</span><span>Nashik</span><span>Nagpur</span>
+          <span>Aurangabad</span><span>Panvel</span><span>Kalyan</span>
+          <span>Dombivali</span><span>Vasai-Virar</span><span>Kolhapur</span>
+        </div>
+      </div>
+
+      <!-- Delhi NCR -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🏛️</span>
+          <h4>Delhi NCR</h4>
+        </div>
+        <div class="az-cities">
+          <span>New Delhi</span><span>Noida</span><span>Gurgaon</span>
+          <span>Faridabad</span><span>Ghaziabad</span><span>Greater Noida</span>
+        </div>
+      </div>
+
+      <!-- Gujarat -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🌊</span>
+          <h4>Gujarat</h4>
+        </div>
+        <div class="az-cities">
+          <span>Ahmedabad</span><span>Surat</span><span>Vadodara</span>
+          <span>Rajkot</span><span>Gandhinagar</span>
+        </div>
+      </div>
+
+      <!-- Karnataka -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🌿</span>
+          <h4>Karnataka</h4>
+        </div>
+        <div class="az-cities">
+          <span>Bangalore</span><span>Mysore</span><span>Hubli</span>
+          <span>Mangalore</span><span>Belgaum</span>
+        </div>
+      </div>
+
+      <!-- Telangana & AP -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">💫</span>
+          <h4>Telangana &amp; AP</h4>
+        </div>
+        <div class="az-cities">
+          <span>Hyderabad</span><span>Secunderabad</span><span>Vizag</span>
+          <span>Vijayawada</span><span>Warangal</span>
+        </div>
+      </div>
+
+      <!-- Rajasthan -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🏰</span>
+          <h4>Rajasthan</h4>
+        </div>
+        <div class="az-cities">
+          <span>Jaipur</span><span>Jodhpur</span><span>Udaipur</span>
+          <span>Kota</span><span>Ajmer</span>
+        </div>
+      </div>
+
+      <!-- Madhya Pradesh -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🌳</span>
+          <h4>Madhya Pradesh</h4>
+        </div>
+        <div class="az-cities">
+          <span>Indore</span><span>Bhopal</span><span>Jabalpur</span>
+          <span>Gwalior</span><span>Ujjain</span>
+        </div>
+      </div>
+
+      <!-- Punjab & Chandigarh -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🌾</span>
+          <h4>Punjab &amp; North</h4>
+        </div>
+        <div class="az-cities">
+          <span>Chandigarh</span><span>Ludhiana</span><span>Amritsar</span>
+          <span>Jalandhar</span><span>Patiala</span>
+        </div>
+      </div>
+
+      <!-- UP -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🕌</span>
+          <h4>Uttar Pradesh</h4>
+        </div>
+        <div class="az-cities">
+          <span>Lucknow</span><span>Agra</span><span>Varanasi</span>
+          <span>Kanpur</span><span>Allahabad</span><span>Meerut</span>
+        </div>
+      </div>
+
+      <!-- West Bengal -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🎨</span>
+          <h4>West Bengal</h4>
+        </div>
+        <div class="az-cities">
+          <span>Kolkata</span><span>Howrah</span><span>Durgapur</span>
+          <span>Siliguri</span><span>Asansol</span>
+        </div>
+      </div>
+
+      <!-- Tamil Nadu -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🏛️</span>
+          <h4>Tamil Nadu</h4>
+        </div>
+        <div class="az-cities">
+          <span>Chennai</span><span>Coimbatore</span><span>Madurai</span>
+          <span>Salem</span><span>Tiruchirappalli</span>
+        </div>
+      </div>
+
+      <!-- Other States -->
+      <div class="area-zone anim">
+        <div class="az-header">
+          <span class="az-flag">🇮🇳</span>
+          <h4>Other States</h4>
+        </div>
+        <div class="az-cities">
+          <span>Bhubaneswar</span><span>Patna</span><span>Ranchi</span>
+          <span>Raipur</span><span>Srinagar</span><span>Dehradun</span>
+          <span>Guwahati</span><span>Kochi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="areas-cta anim">
+      <p>📍 Your city not listed? Don't worry — <strong>we travel anywhere in India!</strong> Just call or WhatsApp us.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+        <a href="tel:9820976446" class="btn-primary">📞 Call 9820976446</a>
+        <a href="https://wa.me/919820976446?text=Hi%20I%20need%20ceiling%20work%20in%20my%20city" target="_blank" class="btn-wa">💬 WhatsApp for Availability</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════════ -->
+<section class="section bg-light" id="faq">
+  <div class="container faq-container">
+    <div class="sec-label anim">Common Questions</div>
+    <h2 class="sec-h2 anim">Frequently Asked Questions</h2>
+
+    {% for q,a in [
+      ('What is the cost of false ceiling per sq.ft across India?',
+       'Real rates from our actual projects: Wall Pop ₹35–45/sq.ft, Standard Gypsum Ceiling ₹80–90/sq.ft, Premium Gypsum ₹85–125/sq.ft, Hilux Ceiling ₹120–130/sq.ft, Gypsum Wall Paneling ₹70–85/sq.ft, LED+Gypsum combo ₹150–250/sq.ft. Use our online calculator for your room estimate.'),
+      ('How long does ceiling installation take?',
+       'A single bedroom ceiling typically takes 2–3 days. Living room with LED cove takes 3–5 days. Full home project takes 15–25 working days depending on scope. We always provide a fixed timeline before starting work and stick to it.'),
+      ('Do you provide any warranty on your work?',
+       'Yes! We provide a 1-year workmanship warranty on all ceiling and interior work. If any issue arises due to installation quality within the warranty period, we rectify it free of charge. Material warranties from manufacturers (gypsum boards, LED strips etc.) are also applicable.'),
+      ('Is the site visit and consultation free?',
+       'Absolutely free, no hidden charges, no obligation. Our designer visits your space, takes measurements, understands your requirements and presents design options with complete pricing transparency. You are not obligated to proceed.'),
+      ('Which cities across India do you serve?',
+       'We provide services all over India. Key cities include Mumbai, Thane, Navi Mumbai, Pune, Delhi, Noida, Gurgaon, Bangalore, Hyderabad, Chennai, Ahmedabad, Surat, Nagpur, Nashik, Kolkata, Jaipur, Lucknow, Indore, Bhopal, Chandigarh and more. Call us to confirm service availability in your city.'),
+      ('Can I see 3D designs before finalizing?',
+       'Yes! We present 2–3 design concept options for your approval before starting any work. You can also use our online Design Preview Tool above to visualize different ceiling styles on a photo of your actual room.'),
+      ('What payment options do you accept?',
+       'We accept cash, bank transfer (NEFT/RTGS), UPI (GPay, PhonePe, Paytm), and cheque. Payment is typically split as 30% advance, 40% during work, and 30% on completion. No full advance required.'),
+    ] %}
+    <div class="faq-item anim">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>{{ q }}</span>
+        <span class="faq-ico">+</span>
+      </button>
+      <div class="faq-ans"><p>{{ a }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ═══ CONTACT & MAP ══════════════════════════════════════ -->
+<section class="section bg-white" id="contact">
+  <div class="container">
+    <div class="sec-label anim">Find Us</div>
+    <h2 class="sec-h2 anim">Contact & Location</h2>
+    <div class="contact-layout">
+      <div class="contact-cards anim">
+        <div class="cc">
+          <div class="cc-ico">📞</div>
+          <h4>Call Us Directly</h4>
+          <a href="tel:9820976446" class="cc-val">9820976446</a>
+          <p>Mon–Sat: 9 AM – 8 PM</p>
+        </div>
+        <div class="cc">
+          <div class="cc-ico">💬</div>
+          <h4>WhatsApp Chat</h4>
+          <a href="https://wa.me/919820976446" target="_blank" class="cc-val">Start Chat Now</a>
+          <p>Instant replies, share photos</p>
+        </div>
+        <div class="cc">
+          <div class="cc-ico">✉️</div>
+          <h4>Email Us</h4>
+          <a href="mailto:shukla.decorator@gmail.com" class="cc-val">shukla.decorator@gmail.com</a>
+          <p>Reply within 4 hours</p>
+        </div>
+        <div class="cc">
+          <div class="cc-ico">📍</div>
+          <h4>Our Office</h4>
+          <span class="cc-val" style="font-size:.8rem;line-height:1.5">Sainath Society, R.No 2/A, Indira Nagar, Jarimari, Andheri Road, Mumbai-400072</span>
+          <p style="margin-top:6px">Mumbai · Delhi · Pune · Bangalore · Hyderabad &amp; 50+ Cities Across India</p>
+        </div>
+        <div class="cc cc-wide">
+          <div class="cc-ico">🕐</div>
+          <h4>Working Hours</h4>
+          <span class="cc-val">Monday – Saturday</span>
+          <p>9:00 AM to 8:00 PM IST</p>
+          <p style="color:#c9a227;margin-top:6px">🇮🇳 Serving All Over India</p>
+        </div>
+        <div class="cc cc-wide cc-wa-card">
+          <p>Quick enquiry from anywhere in India? Chat with us instantly!</p>
+          <a href="https://wa.me/919820976446?text=Hi%20Shukla%20Decorator%2C%20I%20need%20a%20ceiling%20design%20for%20my%20%5Broom%20type%5D"
+             target="_blank" class="btn-wa">
+            💬 Send WhatsApp Message
+          </a>
+        </div>
+      </div>
+      <div class="map-container anim">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30401208.036122136!2d57.52521955!3d20.593684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+          width="100%" height="420" style="border:0;border-radius:14px" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* ── Counter Animation ── */
+const counters = document.querySelectorAll('.count');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.n;
+    let cur = 0, step = Math.max(1, Math.ceil(target / 60));
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur.toLocaleString('en-IN');
+      if (cur >= target) clearInterval(t);
+    }, 20);
+    cObs.unobserve(el);
+  });
+}, {threshold: 0.6});
+counters.forEach(c => cObs.observe(c));
+
+/* ── Gallery Filter ── */
+document.querySelectorAll('.gfbtn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.gfbtn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const cat = this.dataset.cat;
+    document.querySelectorAll('.gal-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+
+/* ── Before/After Slider ── */
+(function() {
+  const wrap = document.getElementById('baWrap');
+  const bl   = document.getElementById('baBeforeLayer');
+  const div  = document.getElementById('baDivider');
+  if (!wrap) return;
+  let dragging = false;
+  function setPos(x) {
+    const r = wrap.getBoundingClientRect();
+    const pct = Math.max(2, Math.min(98, (x - r.left) / r.width * 100));
+    div.style.left  = pct + '%';
+    bl.style.width  = pct + '%';
+  }
+  // Init at 50%
+  setPos(wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2);
+  div.addEventListener('mousedown',  () => dragging = true);
+  div.addEventListener('touchstart', () => dragging = true, {passive:true});
+  window.addEventListener('mouseup',   () => dragging = false);
+  window.addEventListener('touchend',  () => dragging = false);
+  window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+  window.addEventListener('touchmove', e => { if (dragging) setPos(e.touches[0].clientX); }, {passive:true});
+  // Also click on wrap to jump
+  wrap.addEventListener('click', e => setPos(e.clientX));
+})();
+
+/* ── Cost Calculator ── */
+let selRoom = 'hall', selDesign = 'gypsum_standard';
+
+function setRoom(el) {
+  document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active'); selRoom = el.dataset.room; calcCost();
+}
+function setDesign(el) {
+  document.querySelectorAll('.design-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active'); selDesign = el.dataset.design; calcCost();
+}
+function setSize(n) {
+  document.getElementById('sizeInput').value = n;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active-chip'));
+  event.target.classList.add('active-chip');
+  calcCost();
+}
+async function calcCost() {
+  const size = parseFloat(document.getElementById('sizeInput').value) || 0;
+  if (!size) { document.getElementById('resultAmt').textContent = 'Enter room size ↑'; return; }
+  const res = await fetch('/api/calculator', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({room_type: selRoom, size, design_type: selDesign})
+  });
+  const d = await res.json();
+  const f = n => '₹' + n.toLocaleString('en-IN');
+  document.getElementById('resultAmt').textContent = `${f(d.min)} – ${f(d.max)}`;
+  document.getElementById('resultBreak').innerHTML = `
+    <div class="rb"><span>Area</span><strong>${d.area} sq.ft</strong></div>
+    <div class="rb"><span>Rate range</span><strong>${f(d.per_sqft_min)} – ${f(d.per_sqft_max)} /sq.ft</strong></div>
+    <div class="rb"><span>Estimated total</span><strong>${f(d.min)} – ${f(d.max)}</strong></div>`;
+}
+window.addEventListener('load', calcCost);
+
+/* ── Design Preview Tool (Canvas-based) ── */
+let roomImage = null, currentColor = null;
+
+function loadRoomPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      roomImage = img;
+      document.getElementById('uploadPrompt').innerHTML =
+        `<img src="${e.target.result}" style="max-width:100%;max-height:240px;border-radius:8px;object-fit:contain"/>
+         <p style="margin-top:8px;font-size:.8rem;color:#888">✓ Photo loaded. Now select a ceiling style →</p>`;
+      // Draw original on canvas
+      drawPreview(null);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawPreview(overlayColor) {
+  if (!roomImage) return;
+  const canvas = document.getElementById('previewCanvas');
+  const ctx    = canvas.getContext('2d');
+  // Set canvas size
+  const maxW = 600;
+  const scale = Math.min(1, maxW / roomImage.width);
+  canvas.width  = roomImage.width  * scale;
+  canvas.height = roomImage.height * scale;
+  // Draw image
+  ctx.drawImage(roomImage, 0, 0, canvas.width, canvas.height);
+  if (overlayColor) {
+    // Draw ceiling overlay (top 55% of image)
+    const h = canvas.height * 0.55;
+    ctx.fillStyle = overlayColor;
+    ctx.fillRect(0, 0, canvas.width, h);
+    // Add subtle grid lines to simulate ceiling panels
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 1;
+    const gridSpacing = canvas.width / 6;
+    for (let x = gridSpacing; x < canvas.width; x += gridSpacing) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = h/4; y < h; y += h/4) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+    }
+    // Add glow line (simulating LED strip)
+    const grd = ctx.createLinearGradient(0, h * 0.9, canvas.width, h * 0.9);
+    grd.addColorStop(0,   'transparent');
+    grd.addColorStop(0.3, overlayColor.replace(/[\d.]+\)$/, '0.8)'));
+    grd.addColorStop(0.7, overlayColor.replace(/[\d.]+\)$/, '0.8)'));
+    grd.addColorStop(1,   'transparent');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, h * 0.88, canvas.width, 4);
+    // Watermark
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = `${Math.round(canvas.width * 0.025)}px Outfit, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.fillText('Shukla Decorator · 9820976446', canvas.width - 12, canvas.height - 10);
+  }
+  canvas.style.display = 'block';
+  // Enable download
+  document.getElementById('previewSaved').style.display = 'block';
+  document.getElementById('downloadLink').href = canvas.toDataURL('image/png');
+}
+
+function applyStyle(el) {
+  if (!roomImage) {
+    alert('Please upload a photo of your room first!'); return;
+  }
+  document.querySelectorAll('.style-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  currentColor = el.dataset.color;
+  drawPreview(currentColor);
+}
+
+/* ── FAQ Accordion ── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => {
+    f.classList.remove('open');
+    f.querySelector('.faq-ico').textContent = '+';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    btn.querySelector('.faq-ico').textContent = '−';
+  }
+}
+
+/* ── Smooth Anchor Scroll ── */
+document.querySelectorAll('a[href*="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const hash = a.getAttribute('href').split('#')[1];
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Dashboard – Shukla Decorator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app-body">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="flash-stack">{% for c,m in messages %}<div class="flash flash-{{c}}"><span>{{m}}</span><button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<div class="app-layout">
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="asb-brand"><span>✦</span><span>Shukla Decorator</span></div>
+    <nav class="asb-nav">
+      <a class="asn active" onclick="showSec('overview',this)">📊 Overview</a>
+      <a class="asn" onclick="showSec('enquiries',this)">📋 My Enquiries</a>
+      <a class="asn" onclick="showSec('new-enq',this)">➕ New Enquiry</a>
+      <a class="asn" onclick="showSec('contact',this)">💬 Contact</a>
+    </nav>
+    <div class="asb-foot">
+      <div class="asb-user">
+        <div class="asb-av">{{ session.name[0].upper() }}</div>
+        <div><p>{{ session.name }}</p><small>Client</small></div>
+      </div>
+      <a href="{{ url_for('index') }}" class="asb-link">🌐 Website</a>
+      <a href="{{ url_for('logout') }}" class="asb-logout">Logout</a>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-topbar">
+      <button class="hbtn" onclick="document.getElementById('appSidebar').classList.toggle('open')">☰</button>
+      <div><h1>Welcome, {{ session.name }}!</h1><p>Your design project dashboard</p></div>
+      <a href="tel:9820976446" class="topbar-call">📞 9820976446</a>
+    </header>
+
+    <!-- OVERVIEW -->
+    <div class="app-sec active-sec" id="sec-overview">
+      <div class="dash-stats">
+        <div class="ds gold"><span>📋</span><div><p>Total Enquiries</p><h3>{{ stats.total }}</h3></div></div>
+        <div class="ds blue"><span>🆕</span><div><p>Pending Review</p><h3>{{ stats.new }}</h3></div></div>
+        <div class="ds orange"><span>⚙️</span><div><p>In Progress</p><h3>{{ stats.progress }}</h3></div></div>
+        <div class="ds green"><span>✅</span><div><p>Completed</p><h3>{{ stats.completed }}</h3></div></div>
+      </div>
+
+      {% if enquiries %}
+      <div class="acard">
+        <div class="acard-hdr"><h3>Recent Enquiries</h3></div>
+        <div class="tbl-wrap"><table class="atbl">
+          <thead><tr><th>Room Type</th><th>Design</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>{% for e in enquiries[:5] %}<tr>
+            <td>{{ e.room_type or '—' }}</td>
+            <td>{{ e.design_type or '—' }}</td>
+            <td>{{ e.created_at[:10] }}</td>
+            <td><span class="stbadge st-{{e.status}}">{{ e.status.replace('_',' ').title() }}</span></td>
+          </tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      {% endif %}
+
+      <div class="qact-grid">
+        <div class="qact" onclick="showSec('new-enq',null)"><span>✏️</span><h4>New Enquiry</h4><p>Submit a design request</p></div>
+        <div class="qact"><a href="tel:9820976446"><span>📞</span><h4>Call Now</h4><p>9820976446</p></a></div>
+        <div class="qact"><a href="https://wa.me/919820976446" target="_blank"><span>💬</span><h4>WhatsApp</h4><p>Instant reply</p></a></div>
+        <div class="qact"><a href="{{ url_for('index') }}#calculator" target="_blank"><span>🧮</span><h4>Cost Calc</h4><p>Estimate project cost</p></a></div>
+      </div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="app-sec" id="sec-enquiries">
+      <div class="acard">
+        <div class="acard-hdr"><h3>📋 My Enquiries ({{ enquiries|length }})</h3></div>
+        {% if enquiries %}
+        <div class="tbl-wrap"><table class="atbl">
+          <thead><tr><th>#</th><th>Room</th><th>Design</th><th>Size</th><th>Budget</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody>{% for e in enquiries %}<tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ e.room_type or '—' }}</td>
+            <td>{{ e.design_type or '—' }}</td>
+            <td>{{ e.room_size or '—' }}</td>
+            <td>{{ e.budget_range or '—' }}</td>
+            <td><span class="stbadge st-{{e.status}}">{{ e.status.replace('_',' ').title() }}</span></td>
+            <td>{{ e.created_at[:10] }}</td>
+            <td>{% if e.status=='new' %}
+              <form method="POST" action="{{ url_for('delete_enquiry',eid=e.id) }}" onsubmit="return confirm('Remove this enquiry?')">
+                <button type="submit" class="btn-del-xs">Remove</button>
+              </form>{% else %}—{% endif %}</td>
+          </tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}<div class="empty-p">No enquiries yet. <a onclick="showSec('new-enq',null)">Submit one →</a></div>{% endif %}
+      </div>
+    </div>
+
+    <!-- NEW ENQUIRY -->
+    <div class="app-sec" id="sec-new-enq">
+      <div class="acard">
+        <div class="acard-hdr"><h3>➕ Submit New Enquiry</h3></div>
+        <form method="POST" action="{{ url_for('submit_enquiry') }}" enctype="multipart/form-data" class="aform">
+          <input type="hidden" name="source" value="dashboard">
+          <div class="af-row">
+            <div class="afg"><label>Name *</label><input type="text" name="name" value="{{ session.name }}" required></div>
+            <div class="afg"><label>Phone *</label><input type="tel" name="phone" placeholder="9876543210" required></div>
+          </div>
+          <div class="af-row">
+            <div class="afg"><label>Room Type</label>
+              <select name="room_type"><option>Bedroom</option><option>Living Room / Hall</option><option>Kitchen</option><option>Dining Room</option><option>Office</option><option>Full Home</option></select>
+            </div>
+            <div class="afg"><label>Room Size (sq.ft)</label><input type="text" name="room_size" placeholder="e.g. 200 sq.ft"></div>
+          </div>
+          <div class="af-row">
+            <div class="afg"><label>Design Type</label>
+              <select name="design_type"><option>Basic POP Ceiling</option><option>Gypsum False Ceiling</option><option>Premium Multi-Level</option><option>Luxury LED Ceiling</option><option>Complete Interior Design</option></select>
+            </div>
+            <div class="afg"><label>Budget Range</label>
+              <select name="budget_range"><option>Under ₹20,000</option><option>₹20,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>Above ₹3,00,000</option></select>
+            </div>
+          </div>
+          <div class="afg"><label>Details</label><textarea name="message" rows="3" placeholder="Describe your project requirements..."></textarea></div>
+          <div class="afg"><label>Room Photo (optional)</label><input type="file" name="room_photo" accept="image/*"></div>
+          <button type="submit" class="btn-primary btn-submit-app">Submit Enquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="app-sec" id="sec-contact">
+      <div class="acard">
+        <div class="acard-hdr"><h3>💬 Contact & Support</h3></div>
+        <div class="contact-grid-app">
+          <div class="cga"><span>📞</span><strong>9820976446</strong><p>Mon–Sat 9AM–8PM</p></div>
+          <div class="cga"><span>💬</span><a href="https://wa.me/919820976446" target="_blank"><strong>WhatsApp Now</strong></a><p>Instant reply</p></div>
+          <div class="cga"><span>✉️</span><a href="mailto:shukla.decorator@gmail.com"><strong>shukla.decorator@gmail.com</strong></a></div>
+          <div class="cga"><span>📍</span><strong>Pan-India Service</strong><p>All India – 50+ Cities</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function showSec(id, el) {
+  document.querySelectorAll('.app-sec').forEach(s => s.classList.remove('active-sec'));
+  document.querySelectorAll('.asn').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active-sec');
+  if (el) el.classList.add('active');
+  document.getElementById('appSidebar').classList.remove('open');
+  event && event.preventDefault();
+}
+setTimeout(() => document.querySelectorAll('.flash').forEach(el => { el.style.opacity='0'; setTimeout(()=>el.remove(),400); }), 5000);
+</script>
+</body></html>

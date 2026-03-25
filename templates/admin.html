@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin Panel – Shukla Decorator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="flash-stack">{% for c,m in messages %}<div class="flash flash-{{c}}"><span>{{m}}</span><button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<div class="app-layout">
+  <aside class="app-sidebar admin-sb" id="appSidebar">
+    <div class="asb-brand admin-brand"><span>⚙️</span><span>Admin Panel</span></div>
+    <nav class="asb-nav">
+      <a class="asn active" onclick="showSec('analytics',this)">📊 Analytics</a>
+      <a class="asn" onclick="showSec('enquiries',this)">📋 Enquiries
+        {% if stats.new_enquiries %}<span class="n-badge">{{ stats.new_enquiries }}</span>{% endif %}
+      </a>
+      <a class="asn" onclick="showSec('reviews',this)">⭐ Reviews
+        {% if stats.pending_reviews %}<span class="n-badge">{{ stats.pending_reviews }}</span>{% endif %}
+      </a>
+      <a class="asn" onclick="showSec('users',this)">👥 Users</a>
+      <a class="asn" onclick="showSec('gallery',this)">🖼 Gallery</a>
+      <a class="asn" onclick="showSec('visitors',this)">👁 Visitors</a>
+    </nav>
+    <div class="asb-foot">
+      <div class="asb-user">
+        <div class="asb-av admin-av">A</div>
+        <div><p>{{ session.name }}</p><small>Administrator</small></div>
+      </div>
+      <a href="{{ url_for('index') }}" class="asb-link">🌐 Website</a>
+      <a href="{{ url_for('logout') }}" class="asb-logout">Logout</a>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-topbar">
+      <button class="hbtn" onclick="document.getElementById('appSidebar').classList.toggle('open')">☰</button>
+      <div><h1>Admin Dashboard</h1><p>Shukla Decorator Business Panel</p></div>
+      <span class="admin-pill">ADMIN</span>
+    </header>
+
+    <!-- ANALYTICS -->
+    <div class="app-sec active-sec" id="sec-analytics">
+
+      <!-- VISITOR STATS ROW -->
+      <div class="visitor-stats-row">
+        <div class="vs-card">
+          <div class="vs-icon">👁</div>
+          <div><p>Today's Visitors</p><h3>{{ stats.today_visits }}</h3></div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-icon">📅</div>
+          <div><p>This Week</p><h3>{{ stats.week_visits }}</h3></div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-icon">📆</div>
+          <div><p>This Month</p><h3>{{ stats.month_visits }}</h3></div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-icon">🌐</div>
+          <div><p>Total Visits</p><h3>{{ stats.total_visits }}</h3></div>
+        </div>
+      </div>
+
+      <div class="dash-stats" style="margin-top:16px">
+        <div class="ds gold"><span>👥</span><div><p>Registered Users</p><h3>{{ stats.total_users }}</h3></div></div>
+        <div class="ds blue"><span>📋</span><div><p>Total Enquiries</p><h3>{{ stats.total_enquiries }}</h3></div></div>
+        <div class="ds orange"><span>🆕</span><div><p>New Enquiries</p><h3>{{ stats.new_enquiries }}</h3></div></div>
+        <div class="ds purple"><span>⭐</span><div><p>Reviews</p><h3>{{ stats.total_reviews }}</h3></div></div>
+      </div>
+      <div class="charts-row">
+        <div class="acard chart-card"><div class="acard-hdr"><h3>📈 Monthly Enquiries (6 Months)</h3></div><canvas id="monthlyChart" height="220"></canvas></div>
+        <div class="acard chart-card"><div class="acard-hdr"><h3>🏠 Enquiries by Room Type</h3></div><canvas id="roomChart" height="220"></canvas></div>
+      </div>
+      <div class="charts-row">
+        <div class="acard chart-card"><div class="acard-hdr"><h3>📊 Status Distribution</h3></div><canvas id="statusChart" height="220"></canvas></div>
+        <div class="acard chart-card"><div class="acard-hdr"><h3>📡 Enquiry Sources</h3></div><canvas id="sourceChart" height="220"></canvas></div>
+      </div>
+      <!-- Visitor charts row -->
+      <div class="charts-row" style="margin-top:16px">
+        <div class="acard chart-card">
+          <div class="acard-hdr"><h3>📈 Daily Visitors (Last 14 Days)</h3></div>
+          <canvas id="visitorChart" height="220"></canvas>
+        </div>
+        <div class="acard chart-card">
+          <div class="acard-hdr"><h3>📱 Visitors by Device</h3></div>
+          <canvas id="deviceChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="acard">
+        <div class="acard-hdr"><h3>🕐 Recent Enquiries</h3></div>
+        <div class="tbl-wrap"><table class="atbl">
+          <thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Design</th><th>Budget</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>{% for e in enquiries[:8] %}<tr>
+            <td><strong>{{ e.name }}</strong></td>
+            <td><a href="tel:{{ e.phone }}">{{ e.phone }}</a></td>
+            <td>{{ e.room_type or '—' }}</td>
+            <td>{{ e.design_type or '—' }}</td>
+            <td>{{ e.budget_range or '—' }}</td>
+            <td><span class="stbadge st-{{e.status}}">{{ e.status.replace('_',' ').title() }}</span></td>
+            <td>{{ e.created_at[:10] }}</td>
+          </tr>{% else %}<tr><td colspan="7" class="empty-td">No enquiries yet.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="app-sec" id="sec-enquiries">
+      <div class="acard">
+        <div class="acard-hdr">
+          <h3>📋 All Enquiries ({{ enquiries|length }})</h3>
+          <input type="text" class="search-inp" onkeyup="searchTbl('enqTbl',this.value)" placeholder="Search…">
+        </div>
+        <div class="tbl-wrap"><table class="atbl" id="enqTbl">
+          <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>City</th><th>Room</th><th>Design</th><th>Budget</th><th>Message</th><th>Status</th><th>Update</th><th>Del</th></tr></thead>
+          <tbody>{% for e in enquiries %}<tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ e.name }}</strong></td>
+            <td><a href="tel:{{ e.phone }}">{{ e.phone }}</a></td>
+            <td>{{ e.city or '—' }}</td>
+            <td>{{ e.room_type or '—' }}</td>
+            <td>{{ e.design_type or '—' }}</td>
+            <td>{{ e.budget_range or '—' }}</td>
+            <td class="td-trunc" title="{{ e.message or '' }}">{{ (e.message or '—')[:30] }}{% if e.message and e.message|length>30 %}…{% endif %}</td>
+            <td><span class="stbadge st-{{e.status}}">{{ e.status.replace('_',' ').title() }}</span></td>
+            <td>
+              <form method="POST" action="{{ url_for('update_enquiry',eid=e.id) }}" style="display:flex;gap:4px">
+                <select name="status" class="mini-sel">{% for s in ['new','contacted','in_progress','completed','cancelled'] %}<option value="{{ s }}" {% if e.status==s %}selected{% endif %}>{{ s.replace('_',' ').title() }}</option>{% endfor %}</select>
+                <button type="submit" class="btn-xs-app">✓</button>
+              </form>
+            </td>
+            <td><form method="POST" action="{{ url_for('admin_delete_enquiry',eid=e.id) }}" onsubmit="return confirm('Delete?')"><button type="submit" class="btn-del-xs">✕</button></form></td>
+          </tr>{% else %}<tr><td colspan="11" class="empty-td">No enquiries yet.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="app-sec" id="sec-reviews">
+      <div class="acard">
+        <div class="acard-hdr"><h3>⭐ Customer Reviews ({{ reviews|length }})</h3></div>
+        <div class="tbl-wrap"><table class="atbl">
+          <thead><tr><th>#</th><th>Name</th><th>City</th><th>Rating</th><th>Project</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>{% for r in reviews %}<tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ r.name }}</strong></td>
+            <td>{{ r.city or '—' }}</td>
+            <td>{{ '⭐' * r.rating }}</td>
+            <td>{{ r.project or '—' }}</td>
+            <td class="td-trunc" title="{{ r.message }}">{{ r.message[:50] }}{% if r.message|length>50 %}…{% endif %}</td>
+            <td><span class="stbadge {% if r.approved %}st-completed{% else %}st-new{% endif %}">{{ 'Published' if r.approved else 'Pending' }}</span></td>
+            <td style="display:flex;gap:6px">
+              {% if not r.approved %}<form method="POST" action="{{ url_for('approve_review',rid=r.id) }}"><button type="submit" class="btn-xs-app btn-approve">Approve</button></form>{% endif %}
+              <form method="POST" action="{{ url_for('delete_review',rid=r.id) }}" onsubmit="return confirm('Delete?')"><button type="submit" class="btn-del-xs">✕</button></form>
+            </td>
+          </tr>{% else %}<tr><td colspan="8" class="empty-td">No reviews yet.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="app-sec" id="sec-users">
+      <div class="acard">
+        <div class="acard-hdr">
+          <h3>👥 Registered Users ({{ users|length }})</h3>
+          <input type="text" class="search-inp" onkeyup="searchTbl('userTbl',this.value)" placeholder="Search…">
+        </div>
+        <div class="tbl-wrap"><table class="atbl" id="userTbl">
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+          <tbody>{% for u in users %}<tr>
+            <td>{{ loop.index }}</td>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="mini-av">{{ u.name[0].upper() }}</div>{{ u.name }}</div></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.phone or '—' }}</td>
+            <td>{{ u.city or '—' }}</td>
+            <td><span class="stbadge {% if u.role=='admin' %}st-completed{% else %}st-contacted{% endif %}">{{ u.role.title() }}</span></td>
+            <td>{{ u.created_at[:10] }}</td>
+            <td>{% if u.role!='admin' %}<form method="POST" action="{{ url_for('delete_user',uid=u.id) }}" onsubmit="return confirm('Delete user?')"><button type="submit" class="btn-del-xs">Delete</button></form>{% else %}—{% endif %}</td>
+          </tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="app-sec" id="sec-gallery">
+      <div class="acard">
+        <div class="acard-hdr"><h3>🖼 Gallery Management ({{ gallery|length }} items)</h3></div>
+        <div class="gallery-admin-grid">
+          {% for g in gallery %}
+          <div class="gag-card">
+            <img src="{{ g.image_url }}" alt="{{ g.title }}" loading="lazy"/>
+            <div class="gag-info">
+              <strong>{{ g.title }}</strong>
+              <span>{{ g.category }}</span>
+              <p>{{ g.description or '' }}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <span class="stbadge {% if g.active %}st-completed{% else %}st-cancelled{% endif %}">{{ 'Visible' if g.active else 'Hidden' }}</span>
+                <form method="POST" action="{{ url_for('toggle_gallery',gid=g.id) }}">
+                  <button type="submit" class="btn-xs-app">{{ 'Hide' if g.active else 'Show' }}</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  
+    <!-- VISITORS DETAIL -->
+    <div class="app-sec" id="sec-visitors">
+      <div class="visitor-stats-row" style="margin-bottom:16px">
+        <div class="vs-card"><div class="vs-icon">👁</div><div><p>Today</p><h3>{{ stats.today_visits }}</h3></div></div>
+        <div class="vs-card"><div class="vs-icon">📅</div><div><p>This Week</p><h3>{{ stats.week_visits }}</h3></div></div>
+        <div class="vs-card"><div class="vs-icon">📆</div><div><p>This Month</p><h3>{{ stats.month_visits }}</h3></div></div>
+        <div class="vs-card"><div class="vs-icon">🌐</div><div><p>Total All Time</p><h3>{{ stats.total_visits }}</h3></div></div>
+      </div>
+
+      <div class="acard">
+        <div class="acard-hdr">
+          <h3>👁 Recent Visitors ({{ visitors|length }} shown)</h3>
+          <input type="text" class="search-inp" onkeyup="searchTbl('visTbl',this.value)" placeholder="Search IP / device…">
+        </div>
+        <div class="tbl-wrap"><table class="atbl" id="visTbl">
+          <thead><tr><th>#</th><th>Page</th><th>Device</th><th>IP Address</th><th>Referred From</th><th>Date & Time</th></tr></thead>
+          <tbody>
+            {% for v in visitors %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ v.page or 'Homepage' }}</td>
+              <td>
+                {% if v.device == 'Mobile' %}📱{% elif v.device == 'Tablet' %}📟{% else %}🖥{% endif %}
+                {{ v.device or 'Desktop' }}
+              </td>
+              <td><code style="font-size:.75rem;color:#8888a8">{{ v.ip or '—' }}</code></td>
+              <td class="td-trunc" title="{{ v.referrer or 'Direct' }}">
+                {% if v.referrer and v.referrer != 'direct' %}
+                  {% if 'google' in v.referrer %}🔍 Google
+                  {% elif 'whatsapp' in v.referrer %}💬 WhatsApp
+                  {% elif 'facebook' in v.referrer %}📘 Facebook
+                  {% elif 'instagram' in v.referrer %}📷 Instagram
+                  {% else %}🔗 {{ v.referrer[:35] }}{% if v.referrer|length > 35 %}…{% endif %}
+                  {% endif %}
+                {% else %}📥 Direct Visit{% endif %}
+              </td>
+              <td>{{ v.visited_at[:16] if v.visited_at else '—' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="empty-td">No visitor data yet. Visitors will appear here as people visit the website.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+</main>
+</div>
+
+<script>
+function showSec(id,el){
+  document.querySelectorAll('.app-sec').forEach(s=>s.classList.remove('active-sec'));
+  document.querySelectorAll('.asn').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active-sec');
+  if(el) el.classList.add('active');
+  document.getElementById('appSidebar').classList.remove('open');
+  event&&event.preventDefault();
+}
+function searchTbl(id,v){
+  v=v.toLowerCase();
+  document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none');
+}
+
+const GOLD='#c9a227', COLORS=['#c9a227','#3b82f6','#10b981','#f97316','#8b5cf6','#ef4444','#14b8a6'];
+const GRID='rgba(255,255,255,0.06)', TICK='#9090b0';
+const monthly  = {{ monthly | tojson }};
+const statuses = {{ statuses | tojson }};
+const roomData = {{ room_types | tojson }};
+const sources  = {{ sources | tojson }};
+
+new Chart(document.getElementById('monthlyChart'),{
+  type:'bar',
+  data:{labels:monthly.length?monthly.map(r=>r.mon):['No data'],
+        datasets:[{label:'Enquiries',data:monthly.length?monthly.map(r=>r.cnt):[0],
+                   backgroundColor:GOLD+'bb',borderColor:GOLD,borderWidth:1,borderRadius:6}]},
+  options:{plugins:{legend:{labels:{color:'#ccc'}}},
+           scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK,stepSize:1},grid:{color:GRID},beginAtZero:true}}}
+});
+new Chart(document.getElementById('roomChart'),{
+  type:'bar',
+  data:{labels:roomData.length?roomData.map(r=>r.room_type):['No data'],
+        datasets:[{label:'Count',data:roomData.length?roomData.map(r=>r.cnt):[0],
+                   backgroundColor:COLORS,borderRadius:5}]},
+  options:{indexAxis:'y',plugins:{legend:{labels:{color:'#ccc'}}},
+           scales:{x:{ticks:{color:TICK},grid:{color:GRID},beginAtZero:true},y:{ticks:{color:TICK},grid:{color:GRID}}}}
+});
+new Chart(document.getElementById('statusChart'),{
+  type:'doughnut',
+  data:{labels:statuses.map(r=>r.status.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())),
+        datasets:[{data:statuses.map(r=>r.cnt),backgroundColor:COLORS,borderColor:'#1a1a2e',borderWidth:2}]},
+  options:{cutout:'65%',plugins:{legend:{labels:{color:'#ccc',padding:14}}}}
+});
+new Chart(document.getElementById('sourceChart'),{
+  type:'pie',
+  data:{labels:sources.map(r=>r.source),
+        datasets:[{data:sources.map(r=>r.cnt),backgroundColor:COLORS,borderColor:'#1a1a2e',borderWidth:2}]},
+  options:{plugins:{legend:{labels:{color:'#ccc',padding:14}}}}
+});
+
+setTimeout(()=>document.querySelectorAll('.flash').forEach(el=>{el.style.opacity='0';setTimeout(()=>el.remove(),400);}),5000);
+
+// Visitor Charts
+const dailyVisits = {{ daily_visits | tojson }};
+const deviceStats = {{ device_stats | tojson }};
+
+new Chart(document.getElementById('visitorChart'),{
+  type:'line',
+  data:{
+    labels: dailyVisits.length ? dailyVisits.map(r=>r.day) : ['No data'],
+    datasets:[{
+      label:'Daily Visitors',
+      data: dailyVisits.length ? dailyVisits.map(r=>r.cnt) : [0],
+      borderColor:'#3b82f6',
+      backgroundColor:'rgba(59,130,246,0.12)',
+      borderWidth:2, pointRadius:4,
+      pointBackgroundColor:'#3b82f6',
+      fill:true, tension:0.4
+    }]
+  },
+  options:{
+    plugins:{legend:{labels:{color:'#ccc'}}},
+    scales:{
+      x:{ticks:{color:TICK},grid:{color:GRID}},
+      y:{ticks:{color:TICK,stepSize:1},grid:{color:GRID},beginAtZero:true}
+    }
+  }
+});
+
+new Chart(document.getElementById('deviceChart'),{
+  type:'doughnut',
+  data:{
+    labels: deviceStats.length ? deviceStats.map(r=>r.device) : ['No data'],
+    datasets:[{
+      data: deviceStats.length ? deviceStats.map(r=>r.cnt) : [1],
+      backgroundColor:['#3b82f6','#10b981','#f97316'],
+      borderColor:'#1a1a2e', borderWidth:2
+    }]
+  },
+  options:{cutout:'65%', plugins:{legend:{labels:{color:'#ccc',padding:14}}}}
+});
+</script>
+</body></html>
